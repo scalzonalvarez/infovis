@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un año en mis auriculares</title>
+<style>
+  :root { --bg:#0f0f12; --fg:#f2f2f2; --muted:#a0a0a8; --accent:#1db954; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:Georgia, "Times New Roman", serif; line-height:1.6; }
+  header { padding:12vh 8vw 8vh; max-width:900px; }
+  header h1 { font-size:clamp(2.4rem,6vw,4.5rem); line-height:1.05; margin:0 0 1rem; }
+  header p { color:var(--muted); font-size:1.2rem; }
+  .datos { display:flex; gap:2.5rem; flex-wrap:wrap; margin-top:2rem; font-family:system-ui, sans-serif; }
+  .datos b { display:block; font-size:2rem; color:var(--accent); }
+  section { padding:6vh 8vw; max-width:1000px; }
+  section h2 { font-size:clamp(1.5rem,3.5vw,2.3rem); margin-bottom:.4rem; }
+  .herramienta { font-family:system-ui, sans-serif; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); }
+  .grafico { background:#fff; border-radius:10px; margin:1.5rem 0; min-height:400px; overflow:hidden; }
+  .grafico iframe, .grafico img { width:100%; border:0; display:block; }
+  .placeholder { color:#777; font-family:system-ui, sans-serif; padding:3rem; text-align:center; }
+  .lectura { color:var(--muted); font-size:1.1rem; }
+  footer { padding:6vh 8vw; color:var(--muted); font-family:system-ui, sans-serif; font-size:.9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Un año en mis auriculares</h1>
+  <p>Exporté todos mis datos de Spotify, de diciembre 2025 a diciembre 2026, para ver qué dice de mí lo que escucho, cuándo lo escucho y lo que salteo.</p>
+  <div class="datos">
+    <div><b>532 h</b>de música</div>
+    <div><b>22.214</b>reproducciones</div>
+    <div><b>53%</b>salteadas antes de los 30 s</div>
+  </div>
+</header>
+
+<!-- 1. DATAWRAPPER: heatmap hora x día -->
+<section>
+  <span class="herramienta">Datawrapper</span>
+  <h2>¿Qué canciones no puedo dejar de escuchar?</h2>
+  <div class="grafico">
+    <iframe title="¿Qué canciones no puedo dejar de escuchar?" aria-label="Tabla" id="datawrapper-chart-JQ18b" src="https://datawrapper.dwcdn.net/JQ18b/1/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="700" data-external="1"></iframe>
+    <script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+  </div>
+  <p class="lectura">Lectura: End of Beginning (Djo) es la que más repetí (71 veces), pero La Noche Sin Tí es la que más minutos sumó. Algunas las escucho siempre enteras y otras las corto casi la mitad de las veces.</p>
+</section>
+
+<!-- 2. RAWGRAPHS: streamgraph artistas por mes -->
+<section>
+  <span class="herramienta">RAWGraphs</span>
+  <h2>¿A quién escucho más… y a quién no dejo terminar?</h2>
+  <div class="grafico">
+    <img src="burbujas_artistas.svg" alt="Burbujas de artistas: tamaño según minutos escuchados, color según % de canciones salteadas">
+  </div>
+  <p class="lectura">Lectura: Taylor Swift domina el centro. Cuanto más oscura la burbuja, más canciones de ese artista corto antes de los 30 segundos: No Te Va Gustar es al que más salteo (73 %) y Sum 41 al que menos (9 %).</p>
+</section>
+
+<!-- 3. FLOURISH: bar chart race -->
+<section>
+  <span class="herramienta">Flourish</span>
+  <h2>¿A qué hora del día suena mi música?</h2>
+  <div class="grafico">
+    <div class="flourish-embed flourish-radar" data-src="visualisation/31222232"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31222232/thumbnail" width="100%" alt="radar visualization" /></noscript></div>
+  </div>
+  <p class="lectura">Lectura: entre semana mi música explota a las 11 de la mañana; el fin de semana se corre a la noche. Entre las 4 y las 9 casi no suena nada.</p>
+</section>
+
+<!-- 4. TABLEAU: dashboard interactivo -->
+<section>
+  <span class="herramienta">Tableau Public</span>
+  <h2>¿Qué canciones escucho enteras y cuáles salteo?</h2>
+  <div class="grafico">
+    <!-- En Tableau Public: Compartir → copiar "Embed Code" y pegarlo acá -->
+    <div class="placeholder">[ Dashboard: % de salteos por artista / canción ]</div>
+  </div>
+  <p class="lectura">Lectura: más de la mitad de las reproducciones duran menos de 30 segundos.</p>
+</section>
+
+<section>
+  <h2>¿Qué aprendí?</h2>
+  <p class="lectura">Conclusiones finales.</p>
+</section>
+
+<footer>
+  Datos: exportación personal de Spotify (Configuración → Privacidad → Descargar tus datos). Trabajo práctico de Visualización de Datos · Sofía Calzon Alvarez · 2026
+</footer>
+
+</body>
+</html>
